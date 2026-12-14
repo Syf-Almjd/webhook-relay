@@ -1,0 +1,32 @@
+spring:
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://127.0.0.1:55433/relay}
+    username: ${DATABASE_USER:relay}
+    password: ${DATABASE_PASSWORD:relay}
+server:
+  port: ${PORT:8080}
+  error:
+    include-message: never
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+  prometheus:
+    metrics:
+      export:
+        enabled: true
+relay:
+  api-key: ${RELAY_API_KEY:}
+  master-key: ${RELAY_MASTER_KEY:}
+  allow-private-targets: ${RELAY_ALLOW_PRIVATE_TARGETS:false}
+  max-attempts: 6
+  first-retry: 10s
+  poll: 1s
+  workers: 16
+  break-after: 5
+  break-for: 1m

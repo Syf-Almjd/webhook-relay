@@ -1,0 +1,24 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: relay
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:-relay}
+      POSTGRES_DB: relay
+    ports: ["127.0.0.1:55433:5432"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "relay"]
+      interval: 2s
+      retries: 30
+
+  app:
+    build: .
+    environment:
+      DATABASE_URL: jdbc:postgresql://db:5432/relay
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD:-relay}
+      RELAY_API_KEY: ${RELAY_API_KEY:-}
+      RELAY_MASTER_KEY: ${RELAY_MASTER_KEY:-}
+      RELAY_ALLOW_PRIVATE_TARGETS: ${RELAY_ALLOW_PRIVATE_TARGETS:-false}
+    ports: ["127.0.0.1:8080:8080"]
+    depends_on:
+      db: { condition: service_healthy }
