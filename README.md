@@ -61,3 +61,5 @@ docker compose up -d --wait db && mvn test
 One API key for everything, no rate limiting, payloads are stored unencrypted, no UI. In that order, probably.
 
 MIT. [Saif Almajd](https://github.com/Syf-Almjd)
+
+Other things of mine: [Ravel](https://github.com/Syf-Almjd/Ravel), [fde-agent-kit](https://github.com/Syf-Almjd/fde-agent-kit), [agentic-clean-coded](https://github.com/Syf-Almjd/agentic-clean-coded).
